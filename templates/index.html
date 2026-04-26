@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Новостной сайт{% endblock %}
+
+{% block content %}
+<div class="categories">
+    {% for cat in categories %}
+        <a href="{{ url_for('index', category=cat) }}" class="{% if current_category == cat %}active{% endif %}">
+            {{ cat }}
+        </a>
+    {% endfor %}
+</div>
+
+{% if news %}
+    {% for item in news %}
+        <div class="news-card">
+            <h2><a href="{{ url_for('news_detail', id=item.id) }}">{{ item.title }}</a></h2>
+            <p>{{ item.content[:200] }}{% if item.content|length > 200 %}...{% endif %}</p>
+            <div class="category">📁 {{ item.category }} | 🕒 {{ item.created_at.strftime('%d.%m.%Y') }}</div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Новостей пока нет. <a href="{{ url_for('add_news') }}">Добавьте первую новость!</a></p>
+{% endif %}
+{% endblock %}

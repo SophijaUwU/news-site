@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить новость{% endblock %}
+
+{% block content %}
+<h1>➕ Добавить новость</h1>
+
+<form method="POST">
+    <label>Название новости:</label>
+    <input type="text" name="title" required placeholder="Введите заголовок...">
+
+    <label>Текст новости:</label>
+    <textarea name="content" required placeholder="Введите текст новости..."></textarea>
+
+    <label>Категория:</label>
+    <select name="category" required>
+        <option value="">Выберите категорию</option>
+        {% for cat in categories %}
+            <option value="{{ cat }}">{{ cat }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit" class="btn">Добавить новость</button>
+</form>
+{% endblock %}

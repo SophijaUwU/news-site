@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ news.title }}{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('index') }}" class="btn" style="margin-bottom: 20px;">← Назад к новостям</a>
+
+<div class="news-card">
+    <h1>{{ news.title }}</h1>
+    <div class="category">📁 {{ news.category }} | 🕒 {{ news.created_at.strftime('%d.%m.%Y %H:%M') }}</div>
+    <hr style="margin: 20px 0;">
+    <p style="font-size: 18px; line-height: 1.8;">{{ news.content }}</p>
+</div>
+{% endblock %}
